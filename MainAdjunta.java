@@ -5,13 +5,14 @@ public class MainAdjunta {
         LogicaAdjunta logica = new LogicaAdjunta();
         Scanner scanner = new Scanner(System.in);
         
-        System.out.print("Nombre del archivo para guardar resultados: ");
+        System.out.print("Nombre del archivo para guardar la Adjunta (ej: resultado.txt): ");
         String archivoSalida = scanner.nextLine();
 
-        double[][] matriz = logica.leerArchivo("datos.txt");
+        double[][] matriz = logica.leerArchivo();
 
         if (matriz != null) {
-            System.out.println("Matriz cargada correctamente en memoria.");
+            double[][] adjunta = logica.calcularAdjunta(matriz);
+            logica.guardarArchivo(archivoSalida, adjunta);
         }
     }
 }
